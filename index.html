@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鐵達尼號尋物之旅</title>
+<meta name="claude:search" content="看《鐵達尼號》電影之前玩的視覺搜尋（找東西、隱藏物件）遊戲。玩家在碼頭、頭等艙大階梯、三等艙與貨艙、夜晚甲板四幅插畫場景裡，依清單找出藏起來的物品。有限時與悠閒兩種模式，附提示、放大與星等，過關會看到不劇透的觀影小知識。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="defs"></div>
+
+<main id="home">
+  <header class="hero">
+    <div id="heroArt" aria-hidden="true"></div>
+    <div class="title">
+      <h1>鐵達尼號尋物之旅</h1>
+      <p>開演之前，先登船逛一圈。四個場景各藏了 10 件物品，看你能多快找齊。全程不劇透。</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="modes" role="radiogroup" aria-label="遊戲模式">
+      <label><input type="radio" name="mode" id="modeTimed" value="timed" checked><span><b>限時模式</b>每關 3 分鐘，點錯扣 5 秒，提示 3 次</span></label>
+      <label><input type="radio" name="mode" id="modeCalm" value="calm"><span><b>悠閒模式</b>不計時，提示不限次數，適合和孩子一起玩</span></label>
+    </div>
+    <h2>選擇場景</h2>
+    <div id="cards"></div>
+    <p class="rule">每關最多三顆星：找齊得一顆，沒用提示再加一顆，點錯不超過 5 次再加一顆。</p>
+  </div>
+</main>
+
+<main id="game" hidden>
+  <div class="bar">
+    <button id="quit" class="line">離開</button>
+    <h2 id="sceneName"></h2>
+    <span id="clock" role="timer"></span>
+    <div class="tools">
+      <button id="zoomOut" class="line sq" aria-label="縮小">－</button>
+      <button id="zoomIn" class="line sq" aria-label="放大">＋</button>
+      <button id="sound" class="line" aria-pressed="true">音效開</button>
+      <button id="hint">提示</button>
+    </div>
+  </div>
+  <div id="stage" tabindex="0" aria-label="場景圖。點選找到的物品；用鍵盤時，以方向鍵移動準星，按 Enter 點選。"><div id="pane"></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <ul id="list" aria-label="要找的物品"></ul>
+</main>
+
+<dialog id="result" aria-labelledby="resTitle"><div id="resBody"></div></dialog>
+
+<script src="items.js"></script>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
