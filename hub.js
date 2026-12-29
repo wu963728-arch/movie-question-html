@@ -5,7 +5,6 @@
   $('defs').innerHTML = `<svg aria-hidden="true">${DEFS}</svg>`;
   const movie = MOVIES.find(m => m.id === document.body.dataset.movie);
   if (movie) {
-    $('poster').innerHTML = pic(movie.art(), '100 0 600 500');
     $('games').innerHTML = [...new Set(movie.games.map(g => g.when))].map(when => `<section><h2>${when}</h2><div class="set">${movie.games.filter(g => g.when === when).map(g =>
       `<a class="tile" href="${g.url}">${pic(g.art(), '0 0 1600 900')}<span><b>${g.name}</b><em>${g.text}</em><i>玩這個遊戲</i></span></a>`).join('')}</div></section>`).join('');
   } else {

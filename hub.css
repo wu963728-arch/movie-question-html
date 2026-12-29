@@ -1,22 +1,36 @@
-/* 首頁與電影頁 */
-.home{position:relative;isolation:isolate;max-width:1120px;margin:auto;padding:clamp(28px,5vh,52px) 20px 56px}
-.home::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;margin-left:-50vw;height:min(56vh,440px);background:var(--sun);clip-path:ellipse(max(72vw,560px) 100% at 50% 0)}
-.home header{text-align:center;margin-bottom:26px}
-.home h1{font-size:clamp(38px,5.6vw,52px)}
-.home header p{margin:4px 0 0;font-size:clamp(21px,2.4vw,25px)}
-#movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),344px));justify-content:center;gap:24px}
-#movies.solo{grid-template-columns:minmax(0,560px)}
-.tile{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:30px;padding:12px;text-decoration:none;box-shadow:0 0 0 2px var(--line)}
-.tile svg{width:100%;aspect-ratio:16/9;border-radius:20px}
-.tile>span{flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 12px 10px;font-size:19px;color:var(--mute)}
-.tile b{font-size:28px;line-height:1.3;color:var(--ink)}
-.tile i{margin-top:auto;font-style:normal;font-weight:700;font-size:21px;background:var(--pri);color:#fff;border-radius:99px;min-height:58px;display:grid;place-items:center}
-.tile em{font-style:normal;margin-bottom:12px}
-.tile:hover{box-shadow:0 0 0 4px var(--pri)}
-#games{display:flex;flex-wrap:wrap;gap:8px 48px;max-width:1120px;margin:auto;padding:10px 20px 48px}
+/* 首頁：每部電影是一張大海報，左邊片名、右邊插圖 */
+.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.home header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px;padding:18px clamp(16px,4vw,48px);background:var(--deep)}
+.home h1{font-size:clamp(28px,3vw,36px)}
+.home header p{margin:0;font-size:clamp(20px,2vw,23px);color:var(--mute)}
+.tile{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.tile svg{width:100%;aspect-ratio:16/9}
+.tile>span{flex:1;display:flex;flex-direction:column;gap:4px;padding:16px 0 0;font-size:20px;color:var(--mute)}
+.tile b{font-size:30px;font-weight:900;line-height:1.25;color:var(--ink)}
+.tile em{font-style:normal;margin-bottom:14px}
+.tile i{margin-top:auto;font-style:normal;font-weight:700;font-size:22px;background:var(--pri);color:var(--onpri);border-radius:6px;min-height:60px;display:grid;place-items:center}
+.tile:hover i{background:#ecd9a6}
+#movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 32px;padding:32px clamp(16px,4vw,48px) 48px}
+#movies.solo{flex:1;display:flex;padding:0}
+.solo .tile{flex:1}
+.solo .tile svg{flex:1 1 300px;min-height:260px;aspect-ratio:auto}
+.solo .tile>span{flex:none;padding:24px clamp(16px,4vw,48px) 36px}
+.solo .tile b{font-size:clamp(60px,9vw,120px);line-height:1.1}
+.solo .tile em{font-size:24px}
+@media(min-width:900px){
+  .solo .tile{flex-direction:row-reverse}
+  .solo .tile svg{flex:1.25;height:auto}
+  .solo .tile>span{flex:1;justify-content:center}
+  .solo .tile i{margin-top:8px;max-width:360px;width:100%;min-height:72px;font-size:26px}
+}
+
+/* 電影頁 */
+.film h1{font-size:clamp(56px,8vw,88px)}
+.film p{font-size:clamp(21px,2.4vw,25px)}
+#games{display:flex;flex-wrap:wrap;gap:12px 56px;max-width:1120px;margin:auto;padding:0 20px 48px}
 #games section{flex:1 1 270px;display:flex;flex-direction:column}
 #games section:has(.tile+.tile){flex:2 1 564px}
-#games h2{font-size:25px;margin:16px 0 12px}
-.set{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
-@media(min-width:641px) and (max-width:959px){.set .tile:only-child{flex-direction:row;align-items:center}.set .tile:only-child svg{width:50%}}
+#games h2{font-size:25px;margin:12px 0}
+.set{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 24px}
+@media(min-width:641px) and (max-width:959px){.set .tile:only-child{flex-direction:row;align-items:center;gap:24px}.set .tile:only-child svg{width:50%}.set .tile:only-child>span{padding:0}}
 @media(max-width:640px){#games{padding-inline:16px}#games section{flex-basis:100%!important}}
