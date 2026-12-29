@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登船記憶任務紙本船票</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ticket.css">
+<style>
+@page{size:A4;margin:10mm}
+:root{color-scheme:light}
+html,body{height:auto}
+body{background:#fff;color:#1c2733;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px}
+.top a.line{color:#1c2733}
+.sheet{width:190mm;max-width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+.sheet+.sheet{break-before:page;margin-top:10mm}
+.sheet .tk{height:64mm;border:1px solid #8b7a55;break-inside:avoid;display:flex;flex-direction:column}
+.sheet .tk header{padding:2mm 4mm;font-size:16px}
+.sheet .fs{flex:1}
+.sheet .tk .f{padding:2mm 1mm;display:block;text-align:center}
+.sheet .tk:not(.adv) .fs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sheet .tk:not(.adv) .f+.f{border:0;border-inline-start:2px dashed #cbb98f}
+.sheet .tk .art{height:31mm;width:auto;margin:0 0 1mm}
+.sheet .tk .f b{font-size:22px}
+.sheet .f small{font-size:14px}
+.sheet .cls{font-size:40px}
+.sheet .tk.adv{height:84mm}
+.sheet .tk.adv .art{height:17mm}
+.sheet .tk.adv .f b{font-size:18px}
+.sheet .door{width:36px;height:58px}
+@media print{.top{display:none}.sheet+.sheet{margin-top:0}}
+</style>
+</head>
+<body>
+<div class="top"><button id="print">列印</button><a class="line" href="ticket.html">回到遊戲</a><span>A4 三頁：前兩頁是 1 到 16 號一般船票，第三頁是 17 到 20 號進階船票。</span></div>
+<div class="sheet" id="basic"></div>
+<div class="sheet" id="basic2"></div>
+<div class="sheet" id="adv"></div>
+<script src="items.js"></script>
+<script src="scenes.js"></script>
+<script src="tickets.js"></script>
+<script>
+const basic = TICKETS.filter(t => !t.adv).map(t => ticketCard(t));
+document.getElementById('basic').innerHTML = basic.slice(0, 8).join('');
+document.getElementById('basic2').innerHTML = basic.slice(8).join('');
+document.getElementById('adv').innerHTML = TICKETS.filter(t => t.adv).map(t => ticketCard(t)).join('');
+document.getElementById('print').onclick = () => window.print();
+</script>
+</body>
+</html>
