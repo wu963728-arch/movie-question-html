@@ -1,6 +1,9 @@
 // 電影與遊戲清單。新增電影：在 MOVIES 加一筆，再複製 titanic.html 改檔名與 data-movie。
 // 新增遊戲：在該電影的 games 加一筆。when 是分組標題，同一組會排在一起。
-// 海報畫布為 800 x 500，背景往左右多畫一些，寬螢幕的電影頁才不會切到船
+// 遊戲開始頁的小插圖，與電影頁的卡片同一張
+const gamePic = url => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${MOVIES.flatMap(m => m.games).find(g => g.url === url).art()}</svg>`;
+
+// 海報畫布為 800 x 500，背景往左右多畫一些，換比例裁切也不會露白
 const TITANIC_ART = () => {
   const r = rng(42);
   const windows = (y, n, x, gap) => times(n, i => R(x + i * gap, y, 9, 11, i % 6 === 4 ? '#8a7a5c' : '#ffdf8e', 2));

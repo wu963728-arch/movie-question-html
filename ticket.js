@@ -73,8 +73,7 @@
   const VIEW = {
     home() {
       const btn = t => `<button data-act="toggle" data-id="${t.id}" aria-pressed="${s.ids.includes(t.id)}">${t.id} 號</button>`;
-      return `<header class="board"><a class="back topback" href="titanic.html">選別的遊戲</a><svg class="sea" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${SCENES[0].art()}</svg></header>
-      <div class="title">${h1('登船記憶任務')}<p>拿一張船票，記住乘客的姓名、艙等和行李。聊聊天，等一下再回答。</p></div>
+      return `<header class="head"><a class="back" href="titanic.html">選別的遊戲</a><div><div class="pic">${gamePic('ticket.html')}</div><div>${h1('登船記憶任務')}<p>記住船票上的姓名、艙等和行李，等一下再回答。</p></div></div></header>
       <div class="wrap">
         <h2>選船票</h2>
         <p class="lead">一個人玩就選一張。大家輪流玩，就把每個人的號碼都點起來。</p>
@@ -123,7 +122,7 @@
     },
     end() {
       const rows = s.ids.map(byId).map(t => `<tr><th>${t.id} 號</th><td>${FIELDS(t).map(f => `${LABEL[f]}：${s.log[t.id]?.[f] === 'self' ? '自己想起' : '有提示'}`).join('<br>')}</td></tr>`).join('');
-      return `<header class="board"><svg class="sea" viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[3].art()}</svg></header><section class="scr" style="justify-content:flex-start">${h1('大家都上船了')}<p>電影快開始了，請找個舒服的位子坐好。</p><div class="row"><button class="big" data-act="quit">再玩一次</button><a class="back" href="titanic.html" data-act="leave">選別的遊戲</a></div><details><summary>給帶領者：作答紀錄</summary><table>${rows}</table><p>紀錄不會儲存，回到開始後就會清除。</p></details></section>`;
+      return `<section class="scr">${h1('大家都上船了')}<p>電影快開始了，請找個舒服的位子坐好。</p><div class="row"><button class="big" data-act="quit">再玩一次</button><a class="back" href="titanic.html" data-act="leave">選別的遊戲</a></div><details><summary>給帶領者：作答紀錄</summary><table>${rows}</table><p>紀錄不會儲存，回到開始後就會清除。</p></details></section>`;
     },
   };
 

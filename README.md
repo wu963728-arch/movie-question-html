@@ -8,6 +8,7 @@
 - `ticket.html`：登船記憶任務（看電影之前）
 - `quiz.html`、`questions.js`：電影問答，100 題（看完電影之後）。複製自 `movie-titanic-quiz` 儲存庫，兩邊的題庫要分別修改
 - `movies.js`：電影與遊戲清單。新增遊戲或電影改這個檔案；新電影另外複製一份 `titanic.html`，改檔名、標題與 `data-movie`
+- `base.css`：全站共用的顏色、字型、按鈕與頁首，要換整站風格先改這裡
 - `hub.css`、`hub.js`：首頁與電影頁的樣式和程式
 
 ## 尋物之旅（`seek.html`）

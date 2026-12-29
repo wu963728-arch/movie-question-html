@@ -6,25 +6,20 @@
 <title>鐵達尼號尋物之旅</title>
 <meta name="claude:search" content="看《鐵達尼號》電影之前玩的視覺搜尋（找東西、隱藏物件）遊戲。玩家在碼頭、頭等艙大階梯、三等艙與貨艙、夜晚甲板四幅插畫場景裡，依清單找出藏起來的物品。有限時與悠閒兩種模式，附提示、放大與星等，過關會看到不劇透的觀影小知識。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="defs"></div>
 
 <main id="home">
-  <header class="hero">
-    <a class="back topback" href="titanic.html">選別的遊戲</a>
-    <div id="heroArt" aria-hidden="true"></div>
-    <div class="title">
-      <h1>鐵達尼號尋物之旅</h1>
-      <p>開演之前，先登船逛一圈。四個場景各藏了 10 件物品，看你能多快找齊。全程不劇透。</p>
-    </div>
-  </header>
+  <header class="head"><a class="back" href="titanic.html">選別的遊戲</a><div><div class="pic" id="heroArt"></div><div><h1>尋物之旅</h1><p>在圖畫裡找出藏起來的 10 件物品，不會劇透。</p></div></div></header>
   <div class="wrap">
+    <h2>選擇玩法</h2>
     <div class="modes" role="radiogroup" aria-label="遊戲模式">
       <label><input type="radio" name="mode" id="modeTimed" value="timed" checked><span><b>限時模式</b>每關 3 分鐘，點錯扣 5 秒，提示 3 次</span></label>
-      <label><input type="radio" name="mode" id="modeCalm" value="calm"><span><b>悠閒模式</b>不計時，提示不限次數，適合和孩子一起玩</span></label>
+      <label><input type="radio" name="mode" id="modeCalm" value="calm"><span><b>悠閒模式</b>不計時，可以慢慢找，提示不限次數</span></label>
     </div>
     <h2>選擇場景</h2>
     <div id="cards"></div>
@@ -53,6 +48,7 @@
 
 <script src="items.js"></script>
 <script src="scenes.js"></script>
+<script src="movies.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

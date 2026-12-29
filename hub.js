@@ -5,11 +5,11 @@
   $('defs').innerHTML = `<svg aria-hidden="true">${DEFS}</svg>`;
   const movie = MOVIES.find(m => m.id === document.body.dataset.movie);
   if (movie) {
-    $('poster').innerHTML = pic(movie.art(), '0 0 800 500');
+    $('poster').innerHTML = pic(movie.art(), '100 0 600 500');
     $('games').innerHTML = [...new Set(movie.games.map(g => g.when))].map(when => `<section><h2>${when}</h2><div class="set">${movie.games.filter(g => g.when === when).map(g =>
-      `<a class="game" href="${g.url}">${pic(g.art(), '0 0 1600 900')}<span><b>${g.name}</b>${g.text}</span></a>`).join('')}</div></section>`).join('');
+      `<a class="tile" href="${g.url}">${pic(g.art(), '0 0 1600 900')}<span><b>${g.name}</b><em>${g.text}</em><i>玩這個遊戲</i></span></a>`).join('')}</div></section>`).join('');
   } else {
-    $('movies').innerHTML = MOVIES.map(m => `<a class="movie" href="${m.page}">${pic(m.art(), '0 0 800 500')}<span><b>${m.name}</b><i>${m.games.length} 個遊戲</i></span></a>`).join('');
+    $('movies').innerHTML = MOVIES.map(m => `<a class="tile" href="${m.page}">${pic(m.art(), '0 0 800 500')}<span><b>${m.name}</b><em>${m.games.length} 個遊戲</em><i>選這部電影</i></span></a>`).join('');
     $('movies').classList.toggle('solo', MOVIES.length === 1);
   }
 }

@@ -18,11 +18,11 @@
 
   // ---------- 首頁 ----------
   $('defs').innerHTML = `<svg aria-hidden="true">${DEFS}</svg>`;
-  $('heroArt').innerHTML = frame(art[0], '0 0 1600 900', 'xMidYMin slice');
+  $('heroArt').innerHTML = gamePic('seek.html');
   function home() {
     clearInterval(g?.tick); g = null;
     $('game').hidden = true; $('home').hidden = false;
-    $('cards').innerHTML = SCENES.map((s, i) => `<button class="card" id="scene-${s.id}" data-i="${i}">${frame(art[i])}<div><b>${s.name}</b><small>${s.sub}</small>${starRow(best[s.id] || 0, '#28506f')}</div></button>`).join('');
+    $('cards').innerHTML = SCENES.map((s, i) => `<button class="card" id="scene-${s.id}" data-i="${i}">${frame(art[i])}<div><b>${s.name}</b><small>${s.sub}</small>${starRow(best[s.id] || 0, '#8a97a3')}</div></button>`).join('');
   }
   $('cards').onclick = e => { const b = e.target.closest('.card'); if (b) start(+b.dataset.i); };
 
@@ -171,7 +171,7 @@
     if (stars > (best[s.id] || 0)) { best[s.id] = stars; save(); }
     const total = SCENES.reduce((n, x) => n + (best[x.id] || 0), 0), all = SCENES.every(x => best[x.id]);
     $('resBody').innerHTML = win
-      ? `<h2 id="resTitle">全部找齊</h2>${starRow(stars, '#d3c6a8')}<p>${s.name}：用時 ${mmss(g.used)}，點錯 ${g.miss} 次，提示 ${g.hints} 次。</p>
+      ? `<h2 id="resTitle">全部找齊</h2>${starRow(stars, '#8a97a3')}<p>${s.name}：用時 ${mmss(g.used)}，點錯 ${g.miss} 次，提示 ${g.hints} 次。</p>
          ${all ? `<p><b>四個場景都完成了，累計 ${total} / 12 顆星。可以準備看電影了。</b></p>` : ''}
          <h3>看電影前先知道</h3><ul>${s.facts.map(f => `<li>${f}</li>`).join('')}</ul>
          <div class="btns">${next ? `<button id="goNext">下一站：${next.name}</button>` : ''}<button id="again" class="line">再玩一次</button><button id="back" class="line">選別的場景</button></div>`
