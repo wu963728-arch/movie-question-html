@@ -73,7 +73,7 @@
   const VIEW = {
     home() {
       const btn = t => `<button data-act="toggle" data-id="${t.id}" aria-pressed="${s.ids.includes(t.id)}">${t.id} 號</button>`;
-      return `<header class="board"><svg class="sea" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${SCENES[0].art()}</svg></header>
+      return `<header class="board"><a class="back topback" href="titanic.html">選別的遊戲</a><svg class="sea" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${SCENES[0].art()}</svg></header>
       <div class="title">${h1('登船記憶任務')}<p>拿一張船票，記住乘客的姓名、艙等和行李。聊聊天，等一下再回答。</p></div>
       <div class="wrap">
         <h2>選船票</h2>
@@ -85,7 +85,7 @@
         <h2>隔多久再回答</h2>
         <fieldset class="waits" aria-label="隔多久再回答">${[1, 3, 5].map(m => `<label><input type="radio" name="wait" id="wait${m}" value="${m}"${s.wait === m ? ' checked' : ''}><span>${m} 分鐘</span></label>`).join('')}</fieldset>
         <div class="startrow"><button class="big" data-act="start"${s.ids.length ? '' : ' disabled'}>開始登船</button>
-        <a class="line" href="print.html">列印紙本船票</a><a class="line" href="index.html">玩尋物之旅</a></div>
+        <a class="line" href="print.html">列印紙本船票</a></div>
         <details><summary>給帶領者的說明</summary><ul>
           <li>一般船票為 Allen 3.6～4 設計：一次只看一件事，有圖有字，每題兩個選項。答錯會再看一次船票，最後都能答對。</li>
           <li>進階船票為 Allen 5 設計：一次看整張票，記五項內容，答錯時先自己再想想。</li>
@@ -123,7 +123,7 @@
     },
     end() {
       const rows = s.ids.map(byId).map(t => `<tr><th>${t.id} 號</th><td>${FIELDS(t).map(f => `${LABEL[f]}：${s.log[t.id]?.[f] === 'self' ? '自己想起' : '有提示'}`).join('<br>')}</td></tr>`).join('');
-      return `<header class="board"><svg class="sea" viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[3].art()}</svg></header><section class="scr" style="justify-content:flex-start">${h1('大家都上船了')}<p>電影快開始了，請找個舒服的位子坐好。</p><div class="row"><button class="big" data-act="quit">回到開始</button></div><details><summary>給帶領者：作答紀錄</summary><table>${rows}</table><p>紀錄不會儲存，回到開始後就會清除。</p></details></section>`;
+      return `<header class="board"><svg class="sea" viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[3].art()}</svg></header><section class="scr" style="justify-content:flex-start">${h1('大家都上船了')}<p>電影快開始了，請找個舒服的位子坐好。</p><div class="row"><button class="big" data-act="quit">再玩一次</button><a class="back" href="titanic.html" data-act="leave">選別的遊戲</a></div><details><summary>給帶領者：作答紀錄</summary><table>${rows}</table><p>紀錄不會儲存，回到開始後就會清除。</p></details></section>`;
     },
   };
 
@@ -189,6 +189,7 @@
     nextQ() { s.q + 1 < FIELDS(quiz.t).length ? to('quiz', { q: s.q + 1 }) : to('done'); },
     nextPlayer() { s.i + 1 < s.ids.length ? turn('quiz', s.i + 1) : to('end'); },
     speak,
+    leave() { s = fresh(); save(); },
     quit() { const { wait } = s; s = fresh(); s.wait = wait; render(); },
   };
   // 換畫面後 0.6 秒內不接受點按，避免連點時跳過內容
