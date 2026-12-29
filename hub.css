@@ -1,23 +1,29 @@
 /* 首頁：每部電影是一張大海報，左邊片名、右邊插圖 */
-.home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.home header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 24px;padding:18px clamp(16px,4vw,48px);background:var(--deep)}
-.home h1{font-size:clamp(28px,3vw,36px)}
-.home header p{margin:0;font-size:clamp(20px,2vw,23px);color:var(--mute)}
+.bar-top:has(+.home){padding-inline:clamp(16px,4vw,48px)}
+.home~.foot>div{max-width:none;padding-inline:clamp(0px,calc(4vw - 20px),28px)}
+.home{display:flex;flex-direction:column}
+.home h1{font-size:clamp(24px,2.6vw,32px);font-weight:700;padding:24px clamp(16px,4vw,48px) 0}
 .tile{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
 .tile svg{width:100%;aspect-ratio:16/9}
 .tile>span{flex:1;display:flex;flex-direction:column;gap:4px;padding:16px 0 0;font-size:20px;color:var(--mute)}
 .tile b{font-size:30px;font-weight:900;line-height:1.25;color:var(--ink)}
-.tile em{font-style:normal;margin-bottom:14px}
+.tile em{font-style:normal;margin-bottom:16px}
+.tile small{display:block;margin-top:6px;font-size:18px;color:var(--pri)}
 .tile i{margin-top:auto;font-style:normal;font-weight:700;font-size:22px;background:var(--pri);color:var(--onpri);border-radius:6px;min-height:60px;display:grid;place-items:center}
 .tile:hover i{background:#ecd9a6}
 #movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 32px;padding:32px clamp(16px,4vw,48px) 48px}
-#movies.solo{flex:1;display:flex;padding:0}
+.solo #movies{flex:1;display:flex;padding:0}
 .solo .tile{flex:1}
 .solo .tile svg{flex:1 1 300px;min-height:260px;aspect-ratio:auto}
 .solo .tile>span{flex:none;padding:24px clamp(16px,4vw,48px) 36px}
 .solo .tile b{font-size:clamp(60px,9vw,120px);line-height:1.1}
-.solo .tile em{font-size:24px}
+.solo .tile em{font-size:clamp(21px,2vw,25px);max-width:19em}
+.solo .tile small{font-size:20px}
+.home.solo{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px)}
+.home.solo h1{padding-bottom:18px}
 @media(min-width:900px){
+  .home.solo{position:relative}
+  .home.solo h1{position:absolute;z-index:1;top:0;left:0}
   .solo .tile{flex-direction:row-reverse}
   .solo .tile svg{flex:1.25;height:auto}
   .solo .tile>span{flex:1;justify-content:center}

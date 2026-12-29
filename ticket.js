@@ -73,7 +73,7 @@
   const VIEW = {
     home() {
       const btn = t => `<button data-act="toggle" data-id="${t.id}" aria-pressed="${s.ids.includes(t.id)}">${t.id} 號</button>`;
-      return `<header class="head"><a class="back" href="titanic.html">選別的遊戲</a><div><div class="pic">${gamePic('ticket.html')}</div><div>${h1('登船記憶任務')}<p>記住船票上的姓名、艙等和行李，等一下再回答。</p></div></div></header>
+      return `${SITE.bar}<header class="head"><a class="back" href="titanic.html">選別的遊戲</a><div><div class="pic">${gamePic('ticket.html')}</div><div>${h1('登船記憶任務')}<p>記住船票上的姓名、艙等和行李，等一下再回答。</p></div></div></header>
       <div class="wrap">
         <h2>選船票</h2>
         <p class="lead">一個人玩就選一張。大家輪流玩，就把每個人的號碼都點起來。</p>
@@ -93,7 +93,7 @@
           <li>人數多時，建議每人用自己的手機，或四、五人一組共用一台，輪流等待的時間比較短。</li>
           <li>等待時可以聊畫面上的話題，也可以隨時提早開始回答。</li>
         </ul></details>
-      </div>`;
+      </div>${SITE.foot}`;
     },
     cover(t) {
       const quizTime = s.next === 'quiz';

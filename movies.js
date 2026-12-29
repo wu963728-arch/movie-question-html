@@ -41,21 +41,22 @@ const TITANIC_ART = () => {
 
 const MOVIES = [
   {
-    id: 'titanic', name: '鐵達尼號', year: 1997, page: 'titanic.html', art: TITANIC_ART,
+    id: 'titanic', name: '鐵達尼號', year: 1997, page: 'titanic.html',
+    text: '1912 年，一艘大船第一次出航，也開始了一段船上的愛情。', art: TITANIC_ART,
     games: [
       {
-        when: '看電影之前', name: '尋物之旅', url: 'seek.html', text: '在圖畫裡找出藏起來的東西',
+        when: '看電影之前', name: '尋物之旅', url: 'seek.html', text: '在圖畫裡找出藏起來的東西', info: '每個場景約 3 分鐘，適合 1 人或小組',
         art: () => SCENES[0].art() + E(830, 560, 330, 300, '#04111f', 'opacity=".25"')
           + L('M1040 690L1240 860', '#5b3517', 74) + C(830, 480, 290, '#dff2f8') + C(830, 480, 290, 'none', 'stroke="#e0a62e" stroke-width="44"') + G(830, 485, 5, ITEMS.teddy.d),
       },
       {
-        when: '看電影之前', name: '登船記憶任務', url: 'ticket.html', text: '記住船票上的內容，等一下再回答',
+        when: '看電影之前', name: '登船記憶任務', url: 'ticket.html', text: '記住船票上的內容，等一下再回答', info: '約 5 到 10 分鐘，1 人或多人輪流',
         art: () => R(0, 0, 1600, 900, '#1c5a86') + times(9, i => L(`M${-60 + (i % 2) * 90} ${60 + i * 105}${'q50-34 100 0t100 0'.repeat(9)}`, '#3d7ea9', 9))
           + G(800, 450, 1, R(-565, -265, 1150, 560, '#0b2f4a', 34) + R(-580, -290, 1160, 560, '#f6edd6', 34) + P('M-580-160V-256Q-580-290-546-290H546Q580-290 580-256V-160Z', '#b5322a')
             + L('M-190-120V230M200-120V230', '#cbb98f', 8, 'stroke-dasharray="4 26"') + G(-385, 60, 2.9, ITEMS.tophat.d) + G(5, 60, 2.9, ITEMS.key.d) + G(395, 60, 2.9, ITEMS.umbrella.d), -4),
       },
       {
-        when: '看完電影之後', name: '電影問答', url: 'quiz.html', text: '回想劇情來答題，題目會講到結局',
+        when: '看完電影之後', name: '電影問答', url: 'quiz.html', text: '回想劇情來答題，題目會講到結局', info: '20 題約 5 分鐘，1 人或一起討論',
         art: () => R(0, 0, 1600, 900, '#a92f26') + C(800, 450, 620, '#bd3d31') + G(800, 440, 1,
           R(-385, -105, 790, 450, '#5c1410', 30) + R(-400, -130, 790, 450, '#1c2430', 30)
           + G(-400, -140, 1, R(0, -100, 790, 100, '#f6edd6', 16) + times(4, i => P(`M${70 + i * 200} 0l70-100h90l-70 100z`, '#1c2430')), -7)

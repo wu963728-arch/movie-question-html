@@ -1,0 +1,18 @@
+/* 使用說明與找不到頁面 */
+.about{max-width:1120px;margin:auto;padding:clamp(28px,5vw,56px) 20px 64px;font-size:20px}
+.about h1{font-size:clamp(40px,6vw,64px);line-height:1.15}
+.about .lead{margin:12px 0 0;font-size:clamp(20px,2.3vw,24px);color:var(--mute);max-width:36em;text-wrap:balance}
+.about h2{font-size:28px;margin:44px 0 16px}
+.about a{color:var(--pri);text-underline-offset:5px}
+.steps{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.steps li{counter-increment:n;display:flex;align-items:center;gap:16px;font-weight:700;font-size:22px;background:var(--card);border-radius:6px;padding:18px}
+.steps li::before{content:counter(n);flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--pri);color:var(--onpri);font-weight:900;font-size:26px}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 40px}
+dl div{border-top:3px solid var(--pri);padding-top:14px}
+dt{font-weight:900;font-size:24px}
+dd{margin:6px 0 0}
+dd a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.about ul{margin:0;padding-inline-start:1.2em;max-width:38em}
+.about li+li{margin-top:10px}
+.steps li+li{margin-top:0}
+.about .btn{display:inline-grid;place-items:center;min-height:64px;padding:0 36px;margin-top:28px;border-radius:6px;background:var(--pri);color:var(--onpri);font-weight:700;font-size:22px;text-decoration:none}

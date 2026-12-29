@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鐵達尼號遊戲</title>
+<title>鐵達尼號｜電影遊戲</title>
+<meta name="description" content="《鐵達尼號》的三個遊戲：尋物之旅、登船記憶任務、電影問答。">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="電影遊戲">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="鐵達尼號｜電影遊戲">
+<meta property="og:description" content="《鐵達尼號》的三個遊戲：尋物之旅、登船記憶任務、電影問答。">
+<meta property="og:url" content="https://movie-question-html.vercel.app/titanic.html">
+<meta property="og:image" content="https://movie-question-html.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="claude:search" content="《鐵達尼號》的遊戲選單，深藍底的電影海報版面，超大片名，每個遊戲一張插圖卡片。看電影之前可以玩尋物之旅和登船記憶任務，看完電影之後可以玩劇情問答。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -12,10 +26,13 @@
 </head>
 <body data-movie="titanic">
 <div id="defs"></div>
+<header class="bar-top"></header>
 <main>
-  <header class="head film"><a class="back" href="index.html">選別部電影</a><div><div><h1>鐵達尼號</h1><p>請選一個遊戲</p></div></div></header>
+  <header class="head film"><a class="back" href="index.html">選別部電影</a><div><div><h1>鐵達尼號</h1><p id="blurb"></p></div></div></header>
   <div id="games"></div>
 </main>
+<footer class="foot"></footer>
+<script src="site.js"></script>
 <script src="items.js"></script>
 <script src="scenes.js"></script>
 <script src="movies.js"></script>
