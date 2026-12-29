@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鐵達尼號電影劇情問答</title>
-<meta name="claude:search" content="以 1997 年電影《鐵達尼號》劇情為主題的互動問答網站，題庫共 100 題，分成八個章節。可以玩隨機 20 題快問快答、挑戰完整 100 題、選章節練習，或翻閱全部題目與解答。每題限時作答，答錯會顯示解說，淺色簡約的版面，是一款電影 trivia quiz。">
+<meta name="claude:search" content="以 1997 年電影《鐵達尼號》劇情為主題的互動問答網站，題庫共 100 題，分成八個章節。可以玩隨機 20 題快問快答、挑戰完整 100 題、選章節練習，或翻閱全部題目與解答。每題限時作答，答錯會顯示解說，暖黃色的簡約版面，圓體字，是一款電影 trivia quiz。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="base.css">
 <style>
 button,select,input{font:inherit}
@@ -17,12 +17,12 @@ button,select,input{font:inherit}
 .intro{max-width:1120px;margin:auto;padding:24px 20px 40px}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:start}
 @media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
-.mode{background:var(--card);border:2px solid var(--edge);border-radius:16px;padding:16px;color:var(--ink);text-align:start;display:flex;flex-direction:column;gap:4px}
+.mode{font-size:inherit;background:var(--card);border:2px solid var(--edge);border-radius:24px;padding:16px;color:var(--ink);text-align:start;display:flex;flex-direction:column;gap:4px}
 .mode:hover{border-color:var(--pri)}
 .mode b{font-size:22px}
 .mode span{font-weight:400;font-size:18px;color:var(--mute)}
 .chap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.chap select{flex:1;min-height:56px;border-radius:10px;background:var(--card);color:var(--ink);border:2px solid var(--edge);padding:0 10px;font-size:18px}
+.chap select{flex:1;min-height:56px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid var(--edge);padding:0 10px;font-size:18px}
 .chap button{font-weight:700;padding:0 22px;min-height:56px;font-size:20px}
 .best{margin-top:18px;font-size:17px;color:var(--mute)}
 
@@ -43,7 +43,7 @@ button,select,input{font:inherit}
 #q{font-size:clamp(21px,4.8vw,29px);margin-bottom:22px}
 #opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:560px){#opts{grid-template-columns:minmax(0,1fr)}}
-.opt{background:var(--card);color:var(--ink);border:2px solid var(--edge);font-weight:500;text-align:start;padding:14px 16px;font-size:20px;display:flex;gap:12px;align-items:center;transition:transform .1s,border-color .15s}
+.opt{border-radius:20px;background:var(--card);color:var(--ink);border:2px solid var(--edge);font-weight:500;text-align:start;padding:14px 16px;font-size:20px;display:flex;gap:12px;align-items:center;transition:transform .1s,border-color .15s}
 .opt:hover:not(:disabled){border-color:var(--pri);transform:translateY(-2px)}
 .opt i{font-style:normal;flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--pri)}
 .opt.right{border-color:var(--ok);background:var(--oksoft)}
@@ -58,7 +58,7 @@ button,select,input{font:inherit}
 .next{margin-top:16px;min-height:56px;font-size:20px;font-weight:700;padding:0 28px;float:inline-end}
 
 #end .wrap{padding-top:32px}
-.score{text-align:center;padding:28px 16px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.score{text-align:center;padding:28px 16px;background:var(--card);border-radius:24px;border:1px solid var(--line)}
 .score .big{font-size:clamp(56px,14vw,88px);font-weight:700;line-height:1;color:var(--pri)}
 .score h2{font-size:clamp(26px,6vw,36px);margin:12px 0 6px}
 .score p{color:var(--mute);margin:0}
@@ -82,7 +82,7 @@ button,select,input{font:inherit}
 .bhead h2{font-size:clamp(26px,6vw,34px)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .tools input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--pri)}
-.tools input[type=search]{flex:1 1 200px;min-height:44px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}
+.tools input[type=search]{flex:1 1 200px;min-height:44px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}
 .tools label{display:flex;align-items:center;gap:8px;font-size:17px;color:var(--mute);min-height:44px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--edge);font-weight:500;font-size:17px}
