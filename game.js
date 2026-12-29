@@ -174,9 +174,9 @@
       ? `<h2 id="resTitle">全部找齊</h2>${starRow(stars, '#d3c6a8')}<p>${s.name}：用時 ${mmss(g.used)}，點錯 ${g.miss} 次，提示 ${g.hints} 次。</p>
          ${all ? `<p><b>四個場景都完成了，累計 ${total} / 12 顆星。可以準備看電影了。</b></p>` : ''}
          <h3>看電影前先知道</h3><ul>${s.facts.map(f => `<li>${f}</li>`).join('')}</ul>
-         <div class="btns">${next ? `<button id="goNext">下一站：${next.name}</button>` : ''}<button id="again" class="line">再玩一次</button><button id="back" class="line">回首頁</button></div>`
+         <div class="btns">${next ? `<button id="goNext">下一站：${next.name}</button>` : ''}<button id="again" class="line">再玩一次</button><button id="back" class="line">選別的場景</button></div>`
       : `<h2 id="resTitle">時間到</h2><p>找到 ${g.found.size} / ${PICK} 件，還差 ${g.targets.filter(t => !g.found.has(t)).map(t => ITEMS[t.k].n).join('、')}。</p><p>物品每次都會換位置，可以再試一次，或改用悠閒模式慢慢找。</p>
-         <div class="btns"><button id="again">再試一次</button><button id="back" class="line">回首頁</button></div>`;
+         <div class="btns"><button id="again">再試一次</button><button id="back" class="line">選別的場景</button></div>`;
     const go = f => () => { $('result').close(); f(); };
     if (win && next) $('goNext').onclick = go(() => start(i + 1));
     $('again').onclick = go(() => start(i)); $('back').onclick = go(home);

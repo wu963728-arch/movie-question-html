@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鐵達尼號電影劇情問答</title>
+<meta name="claude:search" content="以 1997 年電影《鐵達尼號》劇情為主題的互動問答網站，題庫共 100 題，分成八個章節。可以玩隨機 20 題快問快答、挑戰完整 100 題、選章節練習，或翻閱全部題目與解答。每題限時作答，答錯會顯示解說，深海夜色配上船與冰山的插畫，是一款電影 trivia quiz。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a2c;--deep:#04111f;--ink:#eef6fa;--mute:#9cb6c6;--ice:#a8dcec;--red:#d23a2f;--ok:#4fc79a;--card:#0d2740;--line:#1d3d5c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;margin:0}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:48px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.hide{display:none!important}
+.wrap::after{content:"";display:block;clear:both}
+
+#start{min-height:100vh;background:linear-gradient(#04111f 0%,#0a2540 50%,#071a2c 100%)}
+.hero{position:relative;height:44vh;min-height:240px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.intro{padding:8px 16px 40px;max-width:760px;margin:0 auto;text-align:center}
+.intro h1{font-size:clamp(32px,7.5vw,52px);font-weight:900}
+.intro>p{color:var(--mute);margin:12px auto 26px;max-width:560px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:start}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-align:start;display:flex;flex-direction:column;gap:4px}
+.mode:hover{border-color:var(--ice)}
+.mode b{font-size:18px}
+.mode span{font-size:14px;color:var(--mute)}
+.mode.main{background:var(--red);border-color:var(--red)}
+.mode.main span{color:#ffe3df}
+.mode.main:hover{background:#e14a3e;border-color:#e14a3e}
+.chap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.chap select{flex:1;min-height:44px;border-radius:10px;background:#071a2c;color:var(--ink);border:1px solid var(--line);padding:0 10px;font-size:16px}
+.chap button{background:var(--ice);color:#04111f;font-weight:700;padding:0 18px;min-height:44px}
+.best{margin-top:18px;font-size:14px;color:var(--mute)}
+
+.top{background:var(--deep);border-bottom:1px solid var(--line)}
+.voy{position:relative;height:64px;max-width:860px;margin:0 auto}
+.voy .sea{position:absolute;left:16px;right:16px;bottom:14px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+#ship{position:absolute;bottom:12px;left:16px;width:64px;transition:left .5s ease}
+.berg{position:absolute;right:12px;bottom:10px;width:40px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.hud b{font-size:20px}
+.tag{font-size:14px;color:var(--mute)}
+.combo{color:var(--ice);font-weight:700}
+.quit{background:transparent;color:var(--mute);border:1px solid var(--line);min-height:36px;padding:0 12px;font-size:14px}
+.timer{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:22px}
+#bar{height:100%;width:100%;background:var(--ice)}
+#bar.low{background:var(--red)}
+.cat{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:#163a5a;color:var(--ice);margin-bottom:10px}
+#q{font-size:clamp(21px,4.8vw,29px);margin-bottom:22px}
+#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){#opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:start;padding:14px 16px;font-size:17px;display:flex;gap:12px;align-items:center;transition:transform .1s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--ice);transform:translateY(-2px)}
+.opt i{font-style:normal;flex:none;width:30px;height:30px;border-radius:8px;background:#163a5a;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--ice)}
+.opt.right{border-color:var(--ok);background:#0f3b34}
+.opt.right i{background:var(--ok);color:#04111f}
+.opt.wrong{border-color:var(--red);background:#3d1a1f}
+.opt.wrong i{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+#fb{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);border-inline-start:4px solid var(--ice)}
+#fb.ok{border-color:var(--ok)}#fb.no{border-color:var(--red)}
+#fb strong{display:block;margin-bottom:4px}
+#fb p{margin:0;color:var(--mute)}
+.next{margin-top:16px;background:var(--ice);color:#04111f;font-weight:700;padding:0 28px;float:inline-end}
+
+#end .wrap{padding-top:32px}
+.score{text-align:center;padding:28px 16px;background:linear-gradient(#0d2c49,#071a2c);border-radius:20px;border:1px solid var(--line)}
+.score .big{font-family:"Noto Serif TC",serif;font-size:clamp(56px,14vw,88px);font-weight:900;line-height:1;color:var(--ice)}
+.score h2{font-size:clamp(26px,6vw,36px);margin:12px 0 6px}
+.score p{color:var(--mute);margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.stats div{background:var(--card);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-size:24px}
+.stats span{font-size:13px;color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 32px}
+.go{background:var(--red);color:#fff;font-weight:700;font-size:17px;padding:0 32px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);padding:0 24px}
+.rvh{font-size:22px;margin:0 0 12px}
+.rv{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.rv .m{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#163a5a;color:var(--ice)}
+.rv .m.y{background:var(--ok);color:#04111f}.rv .m.n{background:var(--red);color:#fff}
+.rv p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.rv .a{color:var(--ice);font-size:15px}
+.rv .a.blur{filter:blur(6px);cursor:pointer;user-select:none}
+
+#bank .wrap{padding-top:24px}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bhead h2{font-size:clamp(26px,6vw,34px)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.tools input{flex:1 1 200px;min-height:44px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:99px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:14px}
+.chips button.on{background:var(--ice);color:#04111f;border-color:var(--ice);font-weight:700}
+.count{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:24px 0 8px}
+
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes tw{50%{opacity:.25}}
+.hero .s{animation:tw 3s infinite}
+.hero .ship{animation:bob 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:12px;background:#f6edd6;color:#1c2733;font-weight:700;font-size:18px;text-decoration:none}
+.back::before{content:"";flex:none;width:11px;height:11px;border:solid;border-width:0 0 4px 4px;transform:rotate(45deg)}
+.topback{position:absolute;top:16px;left:16px;z-index:1}
+</style>
+</head>
+<body>
+
+<section id="start">
+  <a class="back topback" href="titanic.html">選別的遊戲</a>
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030c18"/><stop offset="1" stop-color="#0d2c4a"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f4f"/><stop offset="1" stop-color="#04111f"/></linearGradient>
+        <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#8fc8dc"/></linearGradient>
+      </defs>
+      <rect width="800" height="400" fill="url(#sky)"/>
+      <g fill="#fff" id="stars"></g>
+      <circle cx="640" cy="80" r="26" fill="#e9f3f7" opacity=".9"/>
+      <circle cx="652" cy="74" r="24" fill="#071a2c"/>
+      <path d="M600 300 L630 230 L655 250 L680 190 L715 245 L740 225 L780 300 Z" fill="url(#ice)"/>
+      <path d="M680 190 L695 300 L655 300 L655 250 Z" fill="#7bb6cc" opacity=".55"/>
+      <g class="ship"><g transform="translate(70 214)">
+        <rect x="150" y="0" width="24" height="52" fill="#d9a14a"/><rect x="150" y="0" width="24" height="12" fill="#111"/>
+        <rect x="205" y="0" width="24" height="52" fill="#d9a14a"/><rect x="205" y="0" width="24" height="12" fill="#111"/>
+        <rect x="260" y="0" width="24" height="52" fill="#d9a14a"/><rect x="260" y="0" width="24" height="12" fill="#111"/>
+        <rect x="315" y="0" width="24" height="52" fill="#d9a14a"/><rect x="315" y="0" width="24" height="12" fill="#111"/>
+        <line x1="60" y1="-20" x2="60" y2="62" stroke="#c9d6de" stroke-width="3"/>
+        <line x1="420" y1="-14" x2="420" y2="62" stroke="#c9d6de" stroke-width="3"/>
+        <rect x="110" y="48" width="270" height="16" fill="#f1f1ec"/>
+        <rect x="90" y="62" width="320" height="14" fill="#f7f7f2"/>
+        <path d="M10 76 L480 76 L462 118 L40 118 Z" fill="#141414"/>
+        <path d="M40 118 L462 118 L456 128 L48 128 Z" fill="#b5322a"/>
+        <rect x="16" y="76" width="460" height="5" fill="#f1f1ec"/>
+        <g fill="#f6d77a" id="win"></g>
+        <!-- two figures at the bow -->
+        <g fill="#0b0b0b"><circle cx="452" cy="58" r="4"/><rect x="449" y="62" width="6" height="14"/><line x1="440" y1="64" x2="464" y2="64" stroke="#0b0b0b" stroke-width="2"/><circle cx="444" cy="60" r="3.5"/><rect x="441" y="63" width="6" height="13"/></g>
+      </g></g>
+      <rect y="338" width="800" height="62" fill="url(#sea)"/>
+      <path d="M0 340 Q50 332 100 340 T200 340 T300 340 T400 340 T500 340 T600 340 T700 340 T800 340" stroke="#2a5a80" stroke-width="2" fill="none"/>
+      <path d="M0 360 Q60 354 120 360 T240 360 T360 360 T480 360 T600 360 T720 360 T840 360" stroke="#1c4466" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div class="intro">
+    <h1>鐵達尼號電影劇情問答</h1>
+    <p>從深海尋寶、船頭飛翔到冰海裡的承諾，100 題帶你重溫 1997 年電影《鐵達尼號》的每個片段。</p>
+    <div class="modes">
+      <button class="mode main" id="mQuick"><b>快問快答</b><span>隨機 20 題，每題 10 秒</span></button>
+      <button class="mode" id="mAll"><b>百題挑戰</b><span>100 題全部作答，每題 15 秒</span></button>
+      <div class="mode"><b>章節練習</b><span>挑一段劇情來練習，不限時間</span>
+        <div class="chap"><select id="chapSel" aria-label="選擇章節"></select><button id="mChap">開始</button></div>
+      </div>
+      <button class="mode" id="mBank"><b>題庫總覽</b><span>瀏覽 100 題與解答，可搜尋</span></button>
+    </div>
+    <div class="best" id="best"></div>
+  </div>
+</section>
+
+<section id="game" class="hide">
+  <div class="top">
+    <div class="voy" aria-hidden="true">
+      <div class="sea"></div>
+      <svg id="ship" viewBox="0 0 64 28"><rect x="22" y="2" width="5" height="10" fill="#d9a14a"/><rect x="30" y="2" width="5" height="10" fill="#d9a14a"/><rect x="38" y="2" width="5" height="10" fill="#d9a14a"/><rect x="46" y="2" width="5" height="10" fill="#d9a14a"/><rect x="16" y="11" width="40" height="5" fill="#f1f1ec"/><path d="M2 16 H62 L58 26 H6 Z" fill="#e8eef2"/><path d="M6 23 H59 L58 26 H6 Z" fill="#d23a2f"/></svg>
+      <svg class="berg" viewBox="0 0 40 30"><path d="M0 30 L10 12 L16 18 L24 2 L32 16 L40 30 Z" fill="#a8dcec"/></svg>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hud">
+      <span class="tag">第 <b id="num">1</b> / <span id="tot">20</span> 題 <span class="combo" id="combo"></span></span>
+      <span class="tag">分數 <b id="pts">0</b> <button class="quit" id="quitBtn">結束</button></span>
+    </div>
+    <div class="timer" id="timerBox"><div id="bar"></div></div>
+    <span class="cat" id="cat"></span>
+    <h2 id="q"></h2>
+    <div id="opts"></div>
+    <div id="fb" class="hide"><strong id="fbT"></strong><p id="fbP"></p></div>
+    <button class="next hide" id="nextBtn">下一題</button>
+  </div>
+</section>
+
+<section id="end" class="hide">
+  <div class="wrap">
+    <div class="score">
+      <div class="big" id="fPts">0</div>
+      <h2 id="fTitle"></h2>
+      <p id="fMsg"></p>
+    </div>
+    <div class="stats">
+      <div><b id="sRight">0</b><span>答對題數</span></div>
+      <div><b id="sCombo">0</b><span>最高連對</span></div>
+      <div><b id="sTime">0</b><span>平均秒數</span></div>
+    </div>
+    <div class="btns">
+      <button class="go" id="againBtn">再玩一次</button>
+      <button class="ghost" id="homeBtn">回到開始</button>
+      <a class="back" href="titanic.html">選別的遊戲</a>
+    </div>
+    <h3 class="rvh">解答回顧</h3>
+    <div id="rvList"></div>
+  </div>
+</section>
+
+<section id="bank" class="hide">
+  <div class="wrap">
+    <div class="bhead"><h2>題庫總覽</h2><button class="ghost" id="bankHome">回到開始</button></div>
+    <div class="tools">
+      <input id="search" type="search" placeholder="搜尋題目或答案，例如：海洋之心" aria-label="搜尋題目">
+      <label><input type="checkbox" id="hideAns"> 隱藏答案（點一下顯示）</label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count" id="count"></div>
+    <div id="bankList"></div>
+  </div>
+</section>
+
+<p class="note wrap">題目依據 1997 年電影《鐵達尼號》劇情整理，非官方作品。</p>
+
+<script src="questions.js"></script>
+<script>
+{
+const Q=window.QUESTIONS||[],L="ABCD",$=i=>document.getElementById(i);
+const CH=[...new Set(Q.map(q=>q.c))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={v:"start"},tick=null,left=0,locked=false,bankCh="全部";
+
+$("stars").innerHTML=Array.from({length:40},()=>`<circle class="s" cx="${Math.random()*800|0}" cy="${Math.random()*200|0}" r="${(Math.random()*1.4+.4).toFixed(1)}" style="animation-delay:${(Math.random()*3).toFixed(1)}s"/>`).join('');
+$("win").innerHTML=Array.from({length:28},(_,k)=>`<rect x="${40+k*15}" y="88" width="5" height="4"/>`).join('');
+$("chapSel").innerHTML=CH.map((c,i)=>`<option value="${i}">${esc(c)}（${Q.filter(q=>q.c===c).length} 題）</option>`).join('');
+
+const MODES={quick:{n:"快問快答",t:10},all:{n:"百題挑戰",t:15},chap:{n:"章節練習",t:0}};
+function getBest(){try{return JSON.parse(localStorage.getItem("titanicMovieBest")||"{}")}catch(e){return{}}}
+function showBest(){const b=getBest(),t=[];if(b.quick)t.push(`快問快答最高 ${b.quick} 分`);if(b.all)t.push(`百題挑戰最高 ${b.all} 分`);$("best").textContent=t.join("　")}
+function view(v){S.v=v;for(const k of["start","game","end","bank"])$(k).classList.toggle("hide",k!==v);scrollTo(0,0)}
+
+function start(mode,chap){
+  let order=Q.map((_,i)=>i);
+  if(mode==="chap")order=order.filter(i=>Q[i].c===CH[chap]);
+  order=shuf(order);if(mode==="quick")order=order.slice(0,20);
+  S={v:"game",mode,chap,order,opts:order.map(i=>shuf([Q[i].a,...Q[i].w])),i:0,pts:0,combo:0,maxC:0,log:[]};
+  view("game");ask();
+}
+function T(){return MODES[S.mode].t}
+function ask(){
+  const q=Q[S.order[S.i]],n=S.order.length;locked=false;
+  $("num").textContent=S.i+1;$("tot").textContent=n;$("pts").textContent=S.pts;
+  $("combo").textContent=S.combo>=2?`· 連對 ${S.combo}`:"";
+  $("cat").textContent=q.c;$("q").textContent=q.q;
+  $("opts").innerHTML=S.opts[S.i].map((o,k)=>`<button class="opt" data-k="${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join('');
+  $("fb").classList.add("hide");$("nextBtn").classList.add("hide");
+  $("ship").style.left=`calc(16px + (100% - 120px) * ${S.i/n})`;
+  clearInterval(tick);
+  $("timerBox").classList.toggle("hide",!T());
+  if(T()){left=T();bar();tick=setInterval(()=>{left-=.1;if(left<=0){left=0;answer(-1)}bar()},100)}
+}
+function bar(){$("bar").style.width=(left/T()*100)+"%";$("bar").classList.toggle("low",left<=3)}
+function answer(k){
+  if(locked)return;locked=true;clearInterval(tick);
+  const q=Q[S.order[S.i]],opts=S.opts[S.i],ok=k>=0&&opts[k]===q.a,used=T()?+(T()-left).toFixed(1):0;
+  [...$("opts").children].forEach((b,j)=>{b.disabled=true;if(opts[j]===q.a)b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+  let gain=0;
+  if(ok){S.combo++;S.maxC=Math.max(S.maxC,S.combo);gain=100+(T()?Math.round(left*10):0)+(S.combo>=3?50:0);S.pts+=gain}else S.combo=0;
+  S.log.push({q:S.order[S.i],pick:k>=0?opts[k]:null,ok,t:used});
+  $("pts").textContent=S.pts;$("combo").textContent=S.combo>=2?`· 連對 ${S.combo}`:"";
+  $("fb").className=ok?"ok":"no";
+  $("fbT").textContent=ok?`答對了！+${gain} 分${S.combo>=3?"（連對加成）":""}`:k<0?`時間到！正解是「${q.a}」`:`可惜！正解是「${q.a}」`;
+  $("fbP").textContent=q.e;
+  $("nextBtn").textContent=S.i===S.order.length-1?"看結果":"下一題";
+  $("nextBtn").classList.remove("hide");$("nextBtn").focus({preventScroll:true});
+}
+function next(){S.i++;if(S.i>=S.order.length)finish();else ask()}
+function finish(){
+  clearInterval(tick);
+  const n=S.log.length;if(!n){view("start");return}
+  const r=S.log.filter(x=>x.ok).length,p=r/n;
+  let isBest=false;
+  if(S.mode!=="chap"&&n===S.order.length){const b=getBest();if(S.pts>(b[S.mode]||0)){b[S.mode]=S.pts;isBest=true;try{localStorage.setItem("titanicMovieBest",JSON.stringify(b))}catch(e){}}}
+  const tier=p>=.9?["傳奇船長","你對這部電影瞭若指掌，每個細節都記得！"]:p>=.7?["頭等艙乘客","相當厲害！只差一點就是鐵達尼號專家。"]:p>=.45?["二等艙乘客","不錯的成績，再看一次電影就能更上一層樓。"]:["三等艙乘客","別灰心，看看下面的解答，再挑戰一次吧！"];
+  $("fPts").textContent=S.pts;$("fTitle").textContent=tier[0];
+  $("fMsg").textContent=`${MODES[S.mode].n}${S.mode==="chap"?"・"+CH[S.chap]:""}：答對 ${r} / ${n} 題。${tier[1]}${isBest?" 這是你的新紀錄！":""}`;
+  $("sRight").textContent=`${r}/${n}`;$("sCombo").textContent=S.maxC;
+  $("sTime").textContent=T()?(S.log.reduce((s,x)=>s+x.t,0)/n).toFixed(1):"不限";
+  $("rvList").innerHTML=S.log.map((x,i)=>{const q=Q[x.q];return `<div class="rv"><span class="m ${x.ok?"y":"n"}">${x.ok?"✓":"✗"}</span><div><strong>${i+1}. ${esc(q.q)}</strong><div class="a">正解：${esc(q.a)}${x.ok?"":`　你的答案：${esc(x.pick??"未作答")}`}</div><p>${esc(q.e)}</p></div></div>`}).join('');
+  S.v="end";view("end");
+}
+
+function renderBank(){
+  $("chips").innerHTML=["全部",...CH].map(c=>`<button class="${c===bankCh?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  const s=$("search").value.trim(),hide=$("hideAns").checked;
+  const list=Q.map((q,i)=>({q,i})).filter(({q})=>(bankCh==="全部"||q.c===bankCh)&&(!s||(q.q+q.a+q.e).includes(s)));
+  $("count").textContent=`共 ${list.length} 題`;
+  $("bankList").innerHTML=list.map(({q,i})=>`<div class="rv"><span class="m">${i+1}</span><div><span class="cat">${esc(q.c)}</span><strong style="display:block">${esc(q.q)}</strong><div class="a${hide?" blur":""}">正解：${esc(q.a)}</div><p>其他選項：${q.w.map(esc).join("、")}</p><p>${esc(q.e)}</p></div></div>`).join('');
+}
+
+$("mQuick").onclick=()=>start("quick");
+$("mAll").onclick=()=>start("all");
+$("mChap").onclick=()=>start("chap",+$("chapSel").value);
+$("mBank").onclick=()=>{view("bank");renderBank()};
+$("bankHome").onclick=$("homeBtn").onclick=()=>{showBest();view("start")};
+$("againBtn").onclick=()=>start(S.mode,S.chap);
+$("quitBtn").onclick=finish;
+$("nextBtn").onclick=next;
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)answer(+b.dataset.k)};
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b){bankCh=b.dataset.c;renderBank()}};
+$("search").oninput=renderBank;$("hideAns").onchange=renderBank;
+$("bankList").onclick=e=>{const a=e.target.closest(".a.blur");if(a)a.classList.remove("blur")};
+addEventListener("keydown",e=>{
+  if(S.v!=="game"||e.key.length!==1)return;
+  let k="1234".indexOf(e.key);if(k<0)k="abcd".indexOf(e.key.toLowerCase());
+  if(!locked&&k>=0)answer(k);
+});
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+function boot(d){
+  showBest();
+  const s=d&&d.S;
+  if(s&&s.v==="game"&&s.order?.length&&s.i<s.order.length){S=s;view("game");ask()}
+  else if(s&&s.v==="end"&&s.log?.length){S=s;finish()}
+}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script>
+</body>
+</html>

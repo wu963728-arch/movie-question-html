@@ -12,6 +12,11 @@ button.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px v
 #defs svg{position:absolute;width:0;height:0}
 svg{display:block}
 
+/* 返回鐵達尼號頁或首頁的按鈕 */
+.back{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:12px;background:#f6edd6;color:#1c2733;font-weight:700;font-size:18px;text-decoration:none}
+.back::before{content:"";flex:none;width:11px;height:11px;border:solid;border-width:0 0 4px 4px;transform:rotate(45deg)}
+.topback{position:absolute;top:16px;left:16px;z-index:1}
+
 /* 首頁 */
 .hero{position:relative;overflow:hidden;background:var(--deep)}
 #heroArt svg{width:100%;height:clamp(250px,46vh,480px)}
@@ -37,8 +42,6 @@ svg{display:block}
 .stars{display:flex;gap:3px;margin-top:8px}
 .stars svg{width:20px;height:20px;aspect-ratio:1}
 .rule{color:var(--mute);font-size:14px;margin:18px 0 0}
-.other{display:block;padding:16px 18px;border-radius:14px;background:#f3ead4;color:#1c2733;text-decoration:none}
-.other b{display:block;font-size:20px;color:#a92f26}
 
 /* 遊戲畫面 */
 #game{height:100%;height:100dvh;display:flex;flex-direction:column;background:var(--deep)}
