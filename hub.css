@@ -1,40 +1,42 @@
-/* 首頁與電影頁。沿用 style.css 的顏色與字型 */
-a{color:inherit}
-
-/* 首頁：戲院布幕 */
-.house{min-height:100vh;min-height:100dvh;background:#6d1218;color:#fff7e6}
-.curtain{min-height:100vh;min-height:100dvh;padding:0 max(16px,9vw) 56px;background:
-  linear-gradient(90deg,#4a0a10 0,#8f1d22 2vw,#5a0d13 3.6vw,#a3262a 5.4vw,#4a0a10 7.4vw,transparent 7.5vw calc(100% - 7.5vw),#4a0a10 calc(100% - 7.4vw),#a3262a calc(100% - 5.4vw),#5a0d13 calc(100% - 3.6vw),#8f1d22 calc(100% - 2vw),#4a0a10)}
-.valance{height:62px;margin:0 calc(-1*max(16px,9vw));background:radial-gradient(ellipse 50% 100% at 50% 0,#a3262a 0 84%,#e0a62e 85% 97%,transparent 98%) 50% 0/120px 62px repeat-x}
-.house header{text-align:center;padding:26px 0 24px}
-.house h1{font-size:clamp(38px,7vw,60px);font-weight:900}
-.house header p{margin:10px 0 0;font-size:clamp(20px,2.8vw,25px)}
-#movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;max-width:1160px;margin:auto}
-#movies.solo{max-width:780px}
-.movie,.game{display:flex;flex-direction:column;background:#f6edd6;color:#1c2733;border-radius:18px;overflow:hidden;text-decoration:none}
-.movie{box-shadow:0 0 0 6px #e0a62e}
-.movie svg{width:100%;aspect-ratio:8/5}
-.solo .movie svg{aspect-ratio:auto;height:clamp(210px,50vh,470px)}
-.movie span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:14px 22px 18px}
-.movie b{font:900 clamp(32px,5vw,44px)/1.2 "Noto Serif TC","Songti TC",serif}
-.movie i{font-style:normal;font-size:20px}
-.movie:hover,.game:hover{background:#fff8e6}
-.movie:focus-visible,.game:focus-visible,.back:focus-visible{outline:5px solid #fff;outline-offset:5px}
+/* 首頁：每部電影是一張大海報，左邊片名、右邊插圖 */
+.bar-top:has(+.home){padding-inline:clamp(16px,4vw,48px)}
+.home~.foot>div{max-width:none;padding-inline:clamp(0px,calc(4vw - 20px),28px)}
+.home{display:flex;flex-direction:column}
+.home h1{font-size:clamp(24px,2.6vw,32px);font-weight:700;padding:24px clamp(16px,4vw,48px) 0}
+.tile{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.tile svg{width:100%;aspect-ratio:16/9}
+.tile>span{flex:1;display:flex;flex-direction:column;gap:4px;padding:16px 0 0;font-size:20px;color:var(--mute)}
+.tile b{font-size:30px;font-weight:900;line-height:1.25;color:var(--ink)}
+.tile em{font-style:normal;margin-bottom:16px}
+.tile small{display:block;margin-top:6px;font-size:18px;color:var(--pri)}
+.tile i{margin-top:auto;font-style:normal;font-weight:700;font-size:22px;background:var(--pri);color:var(--onpri);border-radius:6px;min-height:60px;display:grid;place-items:center}
+.tile:hover i{background:#ecd9a6}
+#movies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 32px;padding:32px clamp(16px,4vw,48px) 48px}
+.solo #movies{flex:1;display:flex;padding:0}
+.solo .tile{flex:1}
+.solo .tile svg{flex:1 1 300px;min-height:260px;aspect-ratio:auto}
+.solo .tile>span{flex:none;padding:24px clamp(16px,4vw,48px) 36px}
+.solo .tile b{font-size:clamp(60px,9vw,120px);line-height:1.1}
+.solo .tile em{font-size:clamp(21px,2vw,25px);max-width:19em}
+.solo .tile small{font-size:20px}
+.home.solo{min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px)}
+.home.solo h1{padding-bottom:18px}
+@media(min-width:900px){
+  .home.solo{position:relative}
+  .home.solo h1{position:absolute;z-index:1;top:0;left:0}
+  .solo .tile{flex-direction:row-reverse}
+  .solo .tile svg{flex:1.25;height:auto}
+  .solo .tile>span{flex:1;justify-content:center}
+  .solo .tile i{margin-top:8px;max-width:360px;width:100%;min-height:72px;font-size:26px}
+}
 
 /* 電影頁 */
-.top{position:relative;background:var(--deep)}
-#poster{overflow:hidden}
-#poster svg{height:clamp(200px,32vh,380px);aspect-ratio:8/5;margin-left:50%;transform:translateX(-50%);overflow:visible}
-.name{text-align:center;padding:22px 16px 0}
-.name h1{font-size:clamp(38px,7vw,58px);font-weight:900}
-.name p{margin:8px 0 0;font-size:clamp(20px,2.8vw,24px)}
-#games{display:flex;flex-wrap:wrap;gap:12px 24px;max-width:1240px;margin:auto;padding:10px 16px 48px}
-#games section{flex:1 1 300px}
-#games section:has(.game+.game){flex:2 1 624px}
-#games h2{font-size:26px;margin:18px 0 12px}
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
-.game svg{width:100%;aspect-ratio:16/9}
-.game span{padding:14px 18px 18px;font-size:19px;line-height:1.45}
-.game b{display:block;font:900 clamp(27px,3vw,32px)/1.3 "Noto Serif TC","Songti TC",serif;color:#a92f26}
-@media(min-width:641px) and (max-width:979px){.game:only-child{flex-direction:row;align-items:center}.game:only-child svg{width:50%}}
-@media(max-width:640px){#games section{flex-basis:100%!important}}
+.film h1{font-size:clamp(56px,8vw,88px)}
+.film p{font-size:clamp(21px,2.4vw,25px)}
+#games{display:flex;flex-wrap:wrap;gap:12px 56px;max-width:1120px;margin:auto;padding:0 20px 48px}
+#games section{flex:1 1 270px;display:flex;flex-direction:column}
+#games section:has(.tile+.tile){flex:2 1 564px}
+#games h2{font-size:25px;margin:12px 0}
+.set{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 24px}
+@media(min-width:641px) and (max-width:959px){.set .tile:only-child{flex-direction:row;align-items:center;gap:24px}.set .tile:only-child svg{width:50%}.set .tile:only-child>span{padding:0}}
+@media(max-width:640px){#games{padding-inline:16px}#games section{flex-basis:100%!important}}
